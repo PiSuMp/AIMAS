@@ -1,4 +1,4 @@
-# AIMAS-MedSea: AI vs. Manual Fish Survey Analysis
+# Artificial Intelligence for the Detection and Identification of Non-Indigenous Fish Species in the Mediterranean Sea
 
 > Code and data for *Artificial Intelligence for the Detection and Identification of Non-Indigenous Fish Species in the Mediterranean Sea* (Ecological Informatics, Revision I).
 
