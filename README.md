@@ -25,23 +25,6 @@ Everything else needed to reproduce the manuscript numbers (transect detections,
 
 ---
 
-## Changes compared to version 1 (original submission)
-
-| Change | Where |
-|--------|-------|
-| New train/validation/test split at the level of video clips (98 / 21 / 27 clips) | `data/splits/`, `python/detection/make_split.py` |
-| Final detector RT-DETRv4-L (chosen over YOLOv7 on the validation clips) | `configs/`, `python/detection/` |
-| Thresholds chosen on the validation clips: 0.48 (counting, test metrics), 0.58 + detected in ≥ 2 frames (presence/absence) | `python/detection/eval_retrained.py`, `pa_threshold_val.py` |
-| Two bug fixes in the NHeuristic counting step (frames 1–2 of each video were skipped; a sighting still open at the end of a video was not counted) | `python/counting/01_counting.py` (`fixed` mode) |
-| All 17 study species in every indicator (FOO, presence/absence, Shannon, NIS %, NMDS) | `R/01_…R`, `R/04_…R` |
-| Agreement statistics: paired differences with 95% CI, Bland–Altman limits of agreement, Lin's CCC, ICC, binomial GLMM, residual diagnostics | `R/04_agreement_statistics.R` |
-| Corrected presence/absence tallies (full species × transect grid) | `R/04_agreement_statistics.R` |
-| NMDS, PERMDISP, PERMANOVA and Mantel test | `R/06_NMDS.R` |
-
-The three R scripts `R/01_` to `R/03_` are the scripts of version 1. Lines changed for the revision are marked with `# revision`.
-
----
-
 ## Repository Structure
 
 ```
