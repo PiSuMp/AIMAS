@@ -8,7 +8,7 @@ __pycache__/
 *.pyc
 
 # Dataset from Zenodo (download separately, see README)
-dataset/
+/dataset/
 
 # Extracted prediction archives (the .zip files are tracked)
 data/predictions/RTDETRv4_L/
