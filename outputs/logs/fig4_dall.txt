@@ -1,0 +1,19 @@
+                   species  TP  FP   f1  conf_TP  conf_FP  difficulty_all
+             Pterois_miles  70   2 0.94     0.84     0.63            0.05
+           Diplodus_sargus 160  31 0.82     0.84     0.65            0.15
+    Fistularia_commersonii 112  26 0.76     0.77     0.67            0.18
+Torquigener_hypselogeneion  80  14 0.75     0.80     0.64            0.19
+    Epinephelus_marginatus  29  11 0.76     0.87     0.75            0.20
+      Parupeneus_forsskali 413 128 0.71     0.71     0.60            0.20
+         Siganus_rivulatus 383 144 0.68     0.71     0.63            0.22
+        Sparisoma_cretense 106  50 0.70     0.78     0.67            0.23
+       Sargocentron_rubrum  53   6 0.68     0.81     0.63            0.26
+           Chromis_chromis 133  80 0.60     0.69     0.63            0.27
+           Oblada_melanura  11  16 0.52     0.65     0.60            0.30
+    Stephanolepis_diaspros  55  44 0.62     0.84     0.79            0.31
+        Epinephelus_costae  69  59 0.55     0.77     0.76            0.34
+           Siganus_luridus  28  26 0.29     0.72     0.67            0.50
+         Diplodus_vulgaris   0   1 0.00      NaN     0.52            0.52
+             Pagrus_pagrus   1   5 0.05     0.53     0.70            0.64
+      Pempheris_rhomboidea   5   0 0.15     0.82      NaN            0.69
+-> C:\Temp\01_PhD\02_AIMAS\99_Git\AIMAS-main\AIMAS-main\outputs\detection\RTDETRv4_L/Fig4_per_species_test_Dall.png

@@ -1,0 +1,32 @@
+
+Predictions: data/predictions/RTDETRv4_L   (val/test images without a prediction file: 0)
+VAL  threshold 0.48: P 0.811  R 0.707  F1 0.755  mAP@0.5 0.728  (F1 plateau 0.37-0.55)
+TEST conf_0.35: P 0.657 [0.59,0.73]  R 0.682 [0.60,0.75]  F1 0.669 [0.61,0.72]
+TEST conf_0.43: P 0.698 [0.63,0.77]  R 0.643 [0.56,0.72]  F1 0.669 [0.62,0.71]
+TEST conf_0.48: P 0.726 [0.66,0.80]  R 0.624 [0.54,0.70]  F1 0.671 [0.62,0.72]
+TEST conf_0.60: P 0.787 [0.73,0.85]  R 0.550 [0.47,0.63]  F1 0.648 [0.58,0.70]
+TEST mAP@0.5 0.572   mAP@0.5:0.95 0.398
+TEST NIS   : P 0.755 R 0.617 F1 0.679
+TEST native: P 0.668 R 0.640 F1 0.654
+
+Per species (test):
+                   species  n_gt  n_clips  precision  recall   f1  AP50  difficulty
+           Chromis_chromis   228        6       0.62    0.58 0.60  0.62        0.28
+    Fistularia_commersonii   156        4       0.81    0.72 0.76  0.78        0.18
+         Siganus_rivulatus   592        8       0.73    0.65 0.68  0.66        0.22
+             Pterois_miles    77        3       0.97    0.91 0.94  0.98        0.05
+        Sparisoma_cretense   148        2       0.68    0.72 0.70  0.71        0.24
+      Parupeneus_forsskali   623       12       0.76    0.66 0.71  0.76        0.21
+Torquigener_hypselogeneion   118        4       0.85    0.68 0.75  0.76        0.20
+           Siganus_luridus   140        3       0.52    0.20 0.29  0.28        0.51
+       Sargocentron_rubrum    97        3       0.90    0.55 0.68  0.72        0.26
+      Pempheris_rhomboidea    62        2       1.00    0.08 0.15  0.19        0.69
+    Stephanolepis_diaspros    79        1       0.56    0.70 0.62  0.51        0.32
+           Oblada_melanura    15        1       0.41    0.73 0.52  0.55        0.31
+           Diplodus_sargus   201        4       0.84    0.80 0.82  0.87        0.15
+        Epinephelus_costae   122        5       0.54    0.57 0.55  0.45        0.35
+         Diplodus_vulgaris     7        1       0.00    0.00 0.00  0.01        0.00
+    Epinephelus_marginatus    36        5       0.72    0.81 0.76  0.80        0.21
+             Pagrus_pagrus    38        1       0.17    0.03 0.05  0.08        0.51
+
+Outputs: C:\Temp\01_PhD\02_AIMAS\99_Git\AIMAS-main\AIMAS-main\outputs\detection\RTDETRv4_L

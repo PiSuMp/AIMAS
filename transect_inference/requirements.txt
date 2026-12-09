@@ -1,0 +1,9 @@
+# torch / torchvision are installed by 01_setup.bat (GPU or CPU build)
+opencv-python
+pillow
+PyYAML
+scipy
+faster-coco-eval>=1.6.5
+tensorboard
+calflops
+transformers

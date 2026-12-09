@@ -1,0 +1,61 @@
+
+Attaching package: 'reshape2'
+
+The following object is masked from 'package:tidyr':
+
+    smiths
+
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+Loading required package: permute
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ forcats   1.0.1     ✔ purrr     1.2.1
+✔ lubridate 1.9.4     ✔ readr     2.1.6
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter()    masks stats::filter()
+✖ dplyr::lag()       masks stats::lag()
+✖ lubridate::stamp() masks cowplot::stamp()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+
+── Summary (filtered species set) ─────────────────────────────────────────
+Mean Shannon (Groundtruth):  1.770277 
+Mean Shannon (Detections):   1.776819 
+Mean difference:             0.006542246 
+
+Paired t-test (filtered):
+
+	Paired t-test
+
+data:  shannon_comp_f$shannon_detections and shannon_comp_f$shannon_groundtruth
+t = 0.17765, df = 85, p-value = 0.8594
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -0.06668042  0.07976491
+sample estimates:
+mean difference 
+    0.006542246 
+
+
+Wilcoxon signed-rank (filtered):
+
+	Wilcoxon signed rank test with continuity correction
+
+data:  shannon_comp_f$shannon_detections and shannon_comp_f$shannon_groundtruth
+V = 1173, p-value = 0.5132
+alternative hypothesis: true location shift is not equal to 0
+
+
+Shapiro-Wilk on AI Shannon:     p = 1.899115e-08 
+Shapiro-Wilk on Manual Shannon: p = 7.422561e-07 
+pdf 
+  2 
+There were 17 warnings (use warnings() to see them)

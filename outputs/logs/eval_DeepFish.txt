@@ -1,0 +1,32 @@
+
+Predictions: data/predictions/YOLOv7_DeepFish_unfrozen   (val/test images without a prediction file: 16)
+VAL  threshold 0.31: P 0.654  R 0.623  F1 0.638  mAP@0.5 0.603  (F1 plateau 0.17-0.68)
+TEST conf_0.31: P 0.663 [0.61,0.73]  R 0.575 [0.51,0.65]  F1 0.616 [0.57,0.66]
+TEST conf_0.35: P 0.676 [0.62,0.74]  R 0.564 [0.49,0.64]  F1 0.615 [0.56,0.67]
+TEST conf_0.43: P 0.710 [0.65,0.77]  R 0.544 [0.47,0.62]  F1 0.616 [0.56,0.67]
+TEST conf_0.60: P 0.776 [0.72,0.83]  R 0.480 [0.40,0.56]  F1 0.593 [0.52,0.66]
+TEST mAP@0.5 0.510   mAP@0.5:0.95 0.338
+TEST NIS   : P 0.688 R 0.534 F1 0.601
+TEST native: P 0.620 R 0.675 F1 0.647
+
+Per species (test):
+                   species  n_gt  n_clips  precision  recall   f1  AP50  difficulty
+           Chromis_chromis   228        6       0.62    0.62 0.62  0.62        0.27
+    Fistularia_commersonii   156        4       0.79    0.51 0.62  0.56        0.27
+         Siganus_rivulatus   592        8       0.71    0.57 0.63  0.60        0.27
+             Pterois_miles    77        3       0.80    0.97 0.88  0.92        0.11
+        Sparisoma_cretense   148        2       0.72    0.69 0.70  0.67        0.25
+      Parupeneus_forsskali   623       12       0.71    0.59 0.64  0.62        0.27
+Torquigener_hypselogeneion   118        4       0.68    0.60 0.64  0.60        0.29
+           Siganus_luridus   140        3       0.34    0.11 0.17  0.10        0.59
+       Sargocentron_rubrum    97        3       0.85    0.41 0.56  0.46        0.34
+      Pempheris_rhomboidea    62        2       1.00    0.08 0.15  0.11        0.65
+    Stephanolepis_diaspros    79        1       0.40    0.57 0.47  0.30        0.40
+           Oblada_melanura    15        1       0.35    1.00 0.52  0.83        0.42
+           Diplodus_sargus   201        4       0.69    0.77 0.73  0.75        0.22
+        Epinephelus_costae   122        5       0.55    0.75 0.64  0.63        0.31
+         Diplodus_vulgaris     7        1       0.00    0.00 0.00  0.00        0.00
+    Epinephelus_marginatus    36        5       0.75    0.58 0.66  0.66        0.29
+             Pagrus_pagrus    38        1       0.34    0.32 0.33  0.26        0.47
+
+Outputs: C:\Temp\01_PhD\02_AIMAS\99_Git\AIMAS-main\AIMAS-main\outputs\detection\DeepFish_unfrozen

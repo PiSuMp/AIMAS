@@ -1,0 +1,34 @@
+DeepFish_unfrozen: threshold 0.31 (from val), preds data/predictions/YOLOv7_DeepFish_unfrozen
+RTDETRv4_L: threshold 0.48 (from val), preds data/predictions/RTDETRv4_L
+             group    metric  DeepFish_unfrozen  DeepFish_unfrozen_lo  DeepFish_unfrozen_hi  RTDETRv4_L  RTDETRv4_L_lo  RTDETRv4_L_hi   diff  diff_lo  diff_hi  share_boot_b_better
+    All 17 species Precision              0.663                 0.607                 0.730       0.726          0.664          0.798  0.063    0.032    0.095                1.000
+    All 17 species    Recall              0.575                 0.505                 0.646       0.624          0.544          0.697  0.049    0.008    0.079                0.988
+    All 17 species        F1              0.616                 0.565                 0.665       0.671          0.615          0.717  0.055    0.024    0.080                0.999
+Non-indigenous (9) Precision              0.688                 0.588                 0.777       0.755          0.650          0.851  0.066    0.030    0.110                1.000
+Non-indigenous (9)    Recall              0.534                 0.458                 0.624       0.617          0.534          0.707  0.083    0.057    0.109                1.000
+Non-indigenous (9)        F1              0.601                 0.533                 0.665       0.679          0.608          0.740  0.077    0.055    0.099                1.000
+        Native (8) Precision              0.620                 0.468                 0.714       0.668          0.500          0.746  0.048   -0.020    0.103                0.935
+        Native (8)    Recall              0.675                 0.506                 0.789       0.640          0.432          0.796 -0.035   -0.129    0.033                0.166
+        Native (8)        F1              0.647                 0.499                 0.722       0.654          0.470          0.744  0.007   -0.076    0.062                0.574
+    All 17 species     mAP50              0.510                   NaN                   NaN       0.572            NaN            NaN  0.061      NaN      NaN                  NaN
+    All 17 species  mAP50_95              0.338                   NaN                   NaN       0.398            NaN            NaN  0.059      NaN      NaN                  NaN
+                              NIS  n_gt  n_clips  F1_DeepFish_unfrozen  F1_RTDETRv4_L   diff
+species                                                                                     
+Pagrus_pagrus               False    38        1                 0.329          0.045 -0.283
+Epinephelus_costae          False   122        5                 0.636          0.552 -0.084
+Chromis_chromis             False   228        6                 0.621          0.603 -0.018
+Sparisoma_cretense          False   148        2                 0.703          0.697 -0.006
+Pempheris_rhomboidea         True    62        2                 0.149          0.149  0.000
+Diplodus_vulgaris           False     7        1                 0.000          0.000  0.000
+Oblada_melanura             False    15        1                 0.517          0.524  0.007
+Siganus_rivulatus            True   592        8                 0.635          0.685  0.050
+Pterois_miles                True    77        3                 0.877          0.940  0.062
+Parupeneus_forsskali         True   623       12                 0.643          0.710  0.067
+Diplodus_sargus             False   201        4                 0.728          0.816  0.088
+Epinephelus_marginatus      False    36        5                 0.656          0.763  0.107
+Torquigener_hypselogeneion   True   118        4                 0.640          0.755  0.115
+Siganus_luridus              True   140        3                 0.171          0.289  0.118
+Sargocentron_rubrum          True    97        3                 0.556          0.679  0.124
+Fistularia_commersonii       True   156        4                 0.617          0.762  0.145
+Stephanolepis_diaspros       True    79        1                 0.469          0.618  0.149
+-> C:\Temp\01_PhD\02_AIMAS\99_Git\AIMAS-main\AIMAS-main\outputs\detection\compare_DeepFish_unfrozen_vs_RTDETRv4_L

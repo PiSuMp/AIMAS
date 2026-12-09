@@ -1,0 +1,20 @@
+{
+ "rule": "present if >= 2 frames with conf >= threshold in the clip",
+ "species": 17,
+ "val_clips": 21,
+ "val_images_per_clip_median": 17.0,
+ "test_clips": 27,
+ "test_images_per_clip_median": 17.0,
+ "best_threshold_val": 0.58,
+ "f1_plateau_val": [
+  0.53,
+  0.58
+ ],
+ "tie_break": "upper end of F1 plateau",
+ "bootstrap_95": [
+  0.37,
+  0.78
+ ],
+ "bootstrap_mode": 0.53,
+ "preds": "C:\\Temp\\01_PhD\\02_AIMAS\\99_Git\\AIMAS-main\\AIMAS-main\\data\\predictions\\RTDETRv4_L"
+}

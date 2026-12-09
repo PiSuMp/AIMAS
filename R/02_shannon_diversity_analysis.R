@@ -115,7 +115,7 @@ EXCLUDED_SPECIES <- c(
 
 # ── Initialisation ─────────────────────────────────────────────────────────────
 
-current_dir <- dirname(rstudioapi::getSourceEditorContext()$path)
+current_dir <- if (nzchar(Sys.getenv("AIMAS_SCRIPT_DIR"))) Sys.getenv("AIMAS_SCRIPT_DIR") else dirname(rstudioapi::getSourceEditorContext()$path)
 setwd(current_dir)
 setwd("..")  # move to project root
 
@@ -236,12 +236,12 @@ cat("\nShapiro-Wilk on AI Shannon:     p =", shapiro.test(filter(long_f, source 
 cat("Shapiro-Wilk on Manual Shannon: p =", shapiro.test(filter(long_f, source == "Manual")$shannon)$p.value, "\n")
 
 # ── PLOT 4: Filtered — overall ────────────────────────────────────────────────
-p_t  <- round(ttest_f$p.value, 2)
-p_w  <- round(wilcox_f$p.value, 2)
+p_t  <- ttest_f$p.value
+p_w  <- wilcox_f$p.value
 
 fmt_p <- function(p) {
   col <- if (p > 0.05) "#46934E" else "red"
-  paste0("<span style='color:", col, "'>", p, "</span>")
+  paste0("<span style='color:", col, "'>", if (p < 0.001) "< 0.001" else paste("=", round(p, 2)), "</span>")
 }
 
 ggplot(long_f, aes(x = source, y = shannon, fill = source)) +
@@ -249,8 +249,8 @@ ggplot(long_f, aes(x = source, y = shannon, fill = source)) +
   geom_jitter(width = 0.08, size = 2, color = "black", alpha = 0.7) +
   scale_fill_manual(values = c("Manual" = "darkgrey", "AI" = "white")) +
   labs(
-    subtitle = paste0("Paired t-test p = ", fmt_p(p_t), " | Wilcoxon p = ", fmt_p(p_w)),
-    x = NULL, y = "Shannon Index"
+    subtitle = paste0("Paired t-test p ", fmt_p(p_t), " | Wilcoxon p ", fmt_p(p_w)),
+    x = NULL, y = "Shannon index (presence-absence)"
   ) +
   theme_minimal() +
   theme(

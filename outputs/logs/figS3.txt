@@ -1,0 +1,1 @@
+F1 det at 0.48: 0.755 | PA val F1 at 0.58: 0.812 | PA test F1 at 0.58: 0.71

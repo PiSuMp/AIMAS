@@ -1,0 +1,13 @@
+# Extension of aimas_rtv4_l_960_run1 to 150 epochs (Revision I, 2026-12-07), so that RT-DETRv4 and YOLOv7
+# both train for 150 epochs.
+# Only the total and the no-augmentation phase change: the cosine LR decay still runs from epoch 67 to 130 and strong
+# augmentation still ends at epoch 130 (stop_epoch), so epochs 0-129 have exactly the original schedule.
+# Stage 2 (no strong augmentation, minimum LR) becomes epochs 130-149 instead of 130-139.
+# Resumed from best_stg2.pth of run1 (0-indexed epoch 132), because stage 2 never writes last.pth.
+__include__:
+  - aimas_rtv4_l_960_run1_rtv4_l.yml
+
+output_dir: C:\kilian\results\aimas_rtv4_l_960_run1_ext150
+
+epoches: 150
+no_aug_epoch: 20

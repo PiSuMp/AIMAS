@@ -1,0 +1,4 @@
+partition,clips,images,boxes_all,boxes_study,Chromis_chromis,Fistularia_commersonii,Siganus_rivulatus,Pterois_miles,Sparisoma_cretense,Parupeneus_forsskali,Torquigener_hypselogeneion,Siganus_luridus,Sargocentron_rubrum,Pempheris_rhomboidea,Stephanolepis_diaspros,Oblada_melanura,Diplodus_sargus,Epinephelus_costae,Diplodus_vulgaris,Epinephelus_marginatus,Pagrus_pagrus
+train,98,2797,11882,9083,865,567,2111,252,519,1818,334,455,254,183,269,62,620,333,67,153,221
+val,22,501,1661,1390,81,72,340,33,80,315,64,82,31,26,67,6,107,32,6,30,18
+test,27,769,3645,2739,228,156,592,77,148,623,118,140,97,62,79,15,201,122,7,36,38

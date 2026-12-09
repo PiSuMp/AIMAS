@@ -1,0 +1,6 @@
+read C:\Temp\01_PhD\02_AIMAS\99_Git\AIMAS-main\AIMAS-main\data\training_logs\DeepFish_unfrozen\results.txt
+read C:\Temp\01_PhD\02_AIMAS\99_Git\AIMAS-main\AIMAS-main\data\training_logs\RTDETRv4_L\log.txt
+read C:\Temp\01_PhD\02_AIMAS\99_Git\AIMAS-main\AIMAS-main\data\training_logs\RTDETRv4_L_ext150\log.txt
+YOLOv7 (DeepFish init)                        150/150 epochs | weights used: epoch 70, mAP50 0.571, mAP50-95 0.408 | max mAP50 0.571, max mAP50-95 0.408
+RT-DETRv4-L (COCO init)                       150/150 epochs | weights used: epoch 133, mAP50 0.652, mAP50-95 0.474 | max mAP50 0.655, max mAP50-95 0.475
+-> C:\Temp\01_PhD\02_AIMAS\99_Git\AIMAS-main\AIMAS-main\outputs\figures\training_curves_YOLOv7unfrozen_vs_RTDETRv4.png

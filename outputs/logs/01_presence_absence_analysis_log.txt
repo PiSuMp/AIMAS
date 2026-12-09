@@ -1,0 +1,99 @@
+
+Attaching package: 'reshape2'
+
+The following object is masked from 'package:tidyr':
+
+    smiths
+
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+Loading required package: permute
+Using species as id variables
+Using species as id variables
+pdf 
+  2 
+pdf 
+  2 
+pdf 
+  2 
+pdf 
+  2 
+
+══════════════════════════════════════
+ Classification Metrics — NIS 
+══════════════════════════════════════
+ TP: 263  FP: 55  TN: 297  FN: 73
+ Accuracy:     0.8140
+ Sensitivity:  0.7827  (Recall / TPR)
+ Specificity:  0.8438  (TNR)
+ TSS:          0.6265
+ Cohen's κ:    0.6273
+ Precision:    0.8270  (PPV)
+ F1 Score:     0.8043
+
+══════════════════════════════════════
+ Classification Metrics — Native 
+══════════════════════════════════════
+ TP: 162  FP: 76  TN: 404  FN: 46
+ Accuracy:     0.8227
+ Sensitivity:  0.7788  (Recall / TPR)
+ Specificity:  0.8417  (TNR)
+ TSS:          0.6205
+ Cohen's κ:    0.5962
+ Precision:    0.6807  (PPV)
+ F1 Score:     0.7265
+pdf 
+  2 
+pdf 
+  2 
+pdf 
+  2 
+
+Shapiro-Wilk on FOO differences: p = 0.3747 
+Using paired t-test (differences appear normal)
+
+	Paired t-test
+
+data:  foo_wide$freq_detection and foo_wide$freq_groundtruth
+t = 0.25335, df = 16, p-value = 0.8032
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -0.06047236  0.07688823
+sample estimates:
+mean difference 
+    0.008207934 
+
+
+Per-species absolute FOO difference (%):
+# A tibble: 17 × 2
+   species                    abs_diff
+   <chr>                         <dbl>
+ 1 Torquigener_hypselogeneion    29.1 
+ 2 Fistularia_commersonii        25.6 
+ 3 Epinephelus_costae            25.6 
+ 4 Stephanolepis_diaspros        15.1 
+ 5 Pterois_miles                 12.8 
+ 6 Siganus_rivulatus             10.5 
+ 7 Pagrus_pagrus                  6.98
+ 8 Chromis_chromis                5.81
+ 9 Oblada_melanura                5.81
+10 Sparisoma_cretense             5.81
+11 Diplodus_vulgaris              4.65
+12 Siganus_luridus                4.65
+13 Epinephelus_marginatus         2.33
+14 Sargocentron_rubrum            2.33
+15 Parupeneus_forsskali           2.33
+16 Diplodus_sargus                1.16
+17 Pempheris_rhomboidea           0   
+
+Mean absolute FOO difference: 9.4%
+There were 14 warnings (use warnings() to see them)

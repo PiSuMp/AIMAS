@@ -115,7 +115,7 @@ EXCLUDED_SPECIES <- c(
 
 # ── Initialisation ─────────────────────────────────────────────────────────────
 
-current_dir <- dirname(rstudioapi::getSourceEditorContext()$path)
+current_dir <- if (nzchar(Sys.getenv("AIMAS_SCRIPT_DIR"))) Sys.getenv("AIMAS_SCRIPT_DIR") else dirname(rstudioapi::getSourceEditorContext()$path)
 setwd(current_dir)
 setwd("..")  # move to project root
 
@@ -252,16 +252,38 @@ det_NIS       <- add_status_and_abbrev(filter(det_filtered, !species %in% EXCLUD
 
 tile_theme <- theme_bw() +
   theme(
-    axis.text.x  = element_text(angle = 40, hjust = 1, size = 20),
+    axis.text.x  = element_text(angle = 60, hjust = 1, size = 15),
     axis.text.y  = element_text(face = "italic", size = 20),
     axis.title.x = element_blank(),
     axis.title.y = element_blank()
   )
 
+# ── Rename Transects ───────────────────────────────────────────────────────────
+TRANSECT_ORDER <- unique(as.character(gt_filtered$variable))  # revision: one order for all layers
+stopifnot(length(TRANSECT_ORDER) == 86, setequal(TRANSECT_ORDER, unique(as.character(det_filtered$variable))))
+gt_filtered <- gt_filtered %>%
+  mutate(id = as.factor(as.integer(factor(variable, levels = TRANSECT_ORDER))))
+
+det_filtered <- det_filtered %>%
+  mutate(id = as.factor(as.integer(factor(variable, levels = TRANSECT_ORDER))))
+
+gt_native <- gt_native %>%
+  mutate(id = as.factor(as.integer(factor(variable, levels = TRANSECT_ORDER))))
+
+det_native <- det_native %>%
+  mutate(id = as.factor(as.integer(factor(variable, levels = TRANSECT_ORDER))))
+
+gt_NIS <- gt_NIS %>%
+  mutate(id = as.factor(as.integer(factor(variable, levels = TRANSECT_ORDER))))
+
+det_NIS <- det_NIS %>%
+  mutate(id = as.factor(as.integer(factor(variable, levels = TRANSECT_ORDER))))
+
+
 # ── PLOT 1: All species (native + NIS together) ────────────────────────────────
 ggplot() +
-  geom_tile(data = gt_filtered,  aes(as.factor(Site_n_combined), species, alpha = value),       fill = "red",    width = 0.95, height = 0.95) +
-  geom_tile(data = det_filtered, aes(as.factor(Site_n_combined), species, alpha = value * 0.7), fill = "yellow", width = 0.95, height = 0.95) +
+  geom_tile(data = gt_filtered,  aes(as.factor(id), species, alpha = value),       fill = "red",    width = 0.95, height = 0.95) +
+  geom_tile(data = det_filtered, aes(as.factor(id), species, alpha = value * 0.7), fill = "yellow", width = 0.95, height = 0.95) +
   coord_equal(expand = 0) +
   guides(alpha = "none") +
   scale_alpha_continuous(range = c(0, 1)) +
@@ -271,9 +293,9 @@ dev.copy2pdf(file = "outputs/presence_absence_all.pdf", height = 8, width = 20)
 
 # ── PLOT 2: Native species ─────────────────────────────────────────────────────
 native_plot <- ggplot() +
-  geom_tile(data = gt_native,  aes(as.factor(Site_n_combined), species_abbrev, alpha = value),       fill = "red",    width = 0.95, height = 0.95) +
-  geom_tile(data = det_native, aes(as.factor(Site_n_combined), species_abbrev, alpha = value * 0.7), fill = "yellow", width = 0.95, height = 0.95) +
-  scale_x_discrete(limits = levels(gt_native$Site_n_combined)) +
+  geom_tile(data = gt_native,  aes(as.factor(id), species_abbrev, alpha = value),       fill = "red",    width = 0.95, height = 0.95) +
+  geom_tile(data = det_native, aes(as.factor(id), species_abbrev, alpha = value * 0.7), fill = "yellow", width = 0.95, height = 0.95) +
+  scale_x_discrete(limits = levels(gt_native$id)) +
   coord_equal(expand = 0) +
   guides(alpha = "none") +
   scale_alpha_continuous(range = c(0, 1)) +
@@ -284,13 +306,15 @@ dev.copy2pdf(file = "outputs/presence_absence_native.pdf", height = 8, width = 2
 
 # ── PLOT 3: NIS species ────────────────────────────────────────────────────────
 NIS_plot <- ggplot() +
-  geom_tile(data = gt_NIS,  aes(as.factor(Site_n_combined), species_abbrev, alpha = value),       fill = "red",    width = 0.95, height = 0.95) +
-  geom_tile(data = det_NIS, aes(as.factor(Site_n_combined), species_abbrev, alpha = value * 0.7), fill = "yellow", width = 0.95, height = 0.95) +
+  geom_tile(data = gt_NIS,  aes(as.factor(id), species_abbrev, alpha = value),       fill = "red",    width = 0.95, height = 0.95) +
+  geom_tile(data = det_NIS, aes(as.factor(id), species_abbrev, alpha = value * 0.7), fill = "yellow", width = 0.95, height = 0.95) +
   coord_equal(expand = 0) +
   guides(alpha = "none") +
   scale_alpha_continuous(range = c(0, 1)) +
   tile_theme +
   theme(axis.text.y = element_text(color = "red", face = "italic", size = 20))
+NIS_plot <- NIS_plot + scale_y_discrete(limits = sort(unique(c(as.character(gt_NIS$species_abbrev),
+  as.character(det_NIS$species_abbrev), 'P. rhomboidea'))))  # revision: P. rhomboidea row (no records)
 
 NIS_plot
 dev.copy2pdf(file = "outputs/presence_absence_NIS.pdf", height = 8, width = 20)
@@ -397,8 +421,8 @@ prepare_foo_long <- function(df) {
 # Species to exclude from FOO plots (same list used for tile plots)
 EXCLUDED_FOO <- c(
   "Cryptocentrus_steinhardti", "Cheilodipterus_novemstriatus",
-  "Pempheris_rhomboidea", "Pteragogus_trispilus",
-  "Scarus_ghobban", "Stephanolepis_diaspros",
+  "Pteragogus_trispilus",
+  "Scarus_ghobban",
   "Coris_julis", "Thalassoma_pavo", "Serranus_scriba",
   "Xyrichthys_nocavula", "Caranx_crysos"
 )
@@ -429,7 +453,7 @@ NIS_foo_plot <- ggplot(foo_long_NIS,
                        aes(x = species_abbrev, y = 100 * frequency, fill = method)) +
   geom_hline(yintercept = c(25, 50, 75, 100), color = "grey80") +
   geom_bar(stat = "identity", position = "dodge", color = "black") +
-  foo_bar_theme("red")
+  foo_bar_theme("black")
 
 NIS_foo_plot
 dev.copy2pdf(file = "outputs/FOO_NIS.pdf", height = 8, width = 12)

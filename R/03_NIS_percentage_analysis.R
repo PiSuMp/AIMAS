@@ -47,7 +47,7 @@ library(rstudioapi)
 
 # ── Path configuration ────────────────────────────────────────────────────────
 
-current_dir <- dirname(rstudioapi::getSourceEditorContext()$path)
+current_dir <- if (nzchar(Sys.getenv("AIMAS_SCRIPT_DIR"))) Sys.getenv("AIMAS_SCRIPT_DIR") else dirname(rstudioapi::getSourceEditorContext()$path)
 setwd(current_dir)
 setwd("..")  # move to project root
 
@@ -163,6 +163,7 @@ combined_data$native_total     <- rowSums(combined_data[, valid_species[valid_na
 combined_data$non_native_total <- rowSums(combined_data[, valid_species[!valid_native_status], drop = FALSE], na.rm = TRUE)
 combined_data$percentage       <- (combined_data$non_native_total /
                                     (combined_data$native_total + combined_data$non_native_total)) * 100
+combined_data$percentage[combined_data$Method == "AI" & (combined_data$native_total + combined_data$non_native_total) == 0] <- 0  # revision: AI found no analysed fish -> 0 % NIS
 
 cat("── Mean NIS percentage ──────────────────────────────────────────────────────\n")
 cat("AI:     ", round(mean(subset(combined_data, Method == "AI")$percentage,     na.rm = TRUE), 1), "%\n")
@@ -269,7 +270,7 @@ per_site      <- per_site %>% mutate(Site = factor(Site, levels = site_order))
 legend_bar_plot <- ggplot(per_site, aes(x = Site, y = mean_pct, fill = Method, group = Method)) +
   geom_bar(stat = "identity", color = "black", width = 0.75, position = position_dodge(0.75)) +
   geom_errorbar(aes(ymin = pmax(0, mean_pct - sd_pct), ymax = pmin(100, mean_pct + sd_pct)),
-                position = position_dodge(0.9), width = 0.25) +
+                position = position_dodge(0.75), width = 0.25) +
   labs(x = "Substrate", y = "Average Percentage NIS") +
   theme_bw() +
   theme(text = element_text(size = 28), axis.text.x = element_text(angle = 25, hjust = 1)) +
@@ -277,10 +278,11 @@ legend_bar_plot <- ggplot(per_site, aes(x = Site, y = mean_pct, fill = Method, g
 
 site_plot <- legend_bar_plot +
   labs(x = "Site", y = "NIS [%]") +
-  theme(text = element_text(size = 20), legend.position = "none")
+  theme(text = element_text(size = 20), legend.position = "bottom")
+  
 
 site_plot
-dev.copy2pdf(file = "outputs/NIS_by_site.pdf", height = 4, width = 8)
+dev.copy2pdf(file = "outputs/NIS_by_site.pdf", height = 5, width = 8)
 
 # Statistical test: do AI and manual differ by site?
 stats_site <- meta_combined %>%
@@ -301,96 +303,3 @@ m_site <- lmer(percentage ~ Method + (1 | Site), data = meta_combined %>%
                  dplyr::select(Site, Method, percentage))
 cat("\n── LME model (random intercept per Site) ───────────────────────────────────\n")
 print(summary(m_site))
-
-# =============================================================================
-# SUBSTRATE-LEVEL ANALYSIS
-# =============================================================================
-
-substrate_cols <- c("Roc", "Blocks_L", "Blocks_S", "Sand", "Posidonias", "Algae", "Cynod", "Halop")
-
-substrate_data <- meta_combined %>%
-  rowwise() %>%
-  dplyr::mutate(
-    # Create named vector of non-NA substrate values
-    sorted_substrates = list(sort(setNames(
-      unlist(c_across(all_of(substrate_cols))),
-      substrate_cols
-    )[!is.na(c_across(all_of(substrate_cols)))], decreasing = TRUE))
-  ) %>%
-  dplyr::mutate(
-    MainSubstrate = {
-      ss <- sorted_substrates
-      if (length(ss) == 0) {
-        NA_character_
-      } else {
-        top1 <- names(ss)[1]
-        val1 <- ss[1]
-        if (val1 >= 0.75) {
-          top1
-        } else if (length(ss) > 1) {
-          top1
-        } else {
-          top1
-        }
-      }
-    }
-  ) %>%
-  ungroup() %>%
-  dplyr::mutate(MainSubstrate = factor(MainSubstrate))
-
-# Recode to human-readable labels
-levels(substrate_data$MainSubstrate)[levels(substrate_data$MainSubstrate) == "Posidonias"] <- "Posidonia"
-levels(substrate_data$MainSubstrate)[levels(substrate_data$MainSubstrate) == "Roc"]       <- "Rocks"
-levels(substrate_data$MainSubstrate)[levels(substrate_data$MainSubstrate) == "Sand"]      <- "Sand"
-
-per_substrate <- substrate_data %>%
-  group_by(MainSubstrate, Method) %>%
-  summarise(mean_pct = mean(percentage, na.rm = TRUE),
-            sd_pct   = sd(percentage,   na.rm = TRUE), .groups = "drop")
-
-substrate_order <- per_substrate %>%
-  filter(Method == "Manual") %>%
-  arrange(desc(mean_pct)) %>%
-  pull(MainSubstrate)
-
-per_substrate <- per_substrate %>%
-  mutate(MainSubstrate = factor(MainSubstrate, levels = substrate_order))
-
-substrate_plot <- ggplot(per_substrate,
-                         aes(x = MainSubstrate, y = mean_pct, fill = Method, group = Method)) +
-  geom_bar(stat = "identity", position = position_dodge(0.9), color = "black") +
-  geom_errorbar(aes(ymin = pmax(0, mean_pct - sd_pct), ymax = pmin(100, mean_pct + sd_pct)),
-                position = position_dodge(0.9), width = 0.25) +
-  labs(x = "Substrate", y = "NIS [%]") +
-  theme_bw() +
-  theme(text = element_text(size = 20),
-        axis.text.x = element_text(angle = 25, hjust = 1),
-        legend.position = "none") +
-  scale_fill_manual(values = c("AI" = "white", "Manual" = "darkgrey"))
-
-substrate_plot
-dev.copy2pdf(file = "outputs/NIS_by_substrate.pdf", height = 6, width = 6)
-
-stats_substrate <- substrate_data %>%
-  dplyr::select(MainSubstrate, Method, percentage) %>%
-  group_by(MainSubstrate, Method) %>%
-  mutate(rep = row_number()) %>%
-  ungroup() %>%
-  pivot_wider(names_from = Method, values_from = percentage) %>%
-  mutate(diff = Manual - AI)
-
-cat("\n── Substrate-level paired t-test ───────────────────────────────────────────\n")
-print(t.test(stats_substrate$Manual, stats_substrate$AI, paired = TRUE))
-cat("\n── Substrate-level Wilcoxon ────────────────────────────────────────────────\n")
-print(wilcox.test(stats_substrate$Manual, stats_substrate$AI, paired = TRUE))
-
-# ── COMBINED PLOT: Site (A) + Substrate (B) + shared legend ───────────────────
-grobs  <- ggplotGrob(legend_bar_plot)$grobs
-legend <- grobs[[which(sapply(grobs, function(x) x$name) == "guide-box")]]
-
-bottom_row <- plot_grid(NULL, substrate_plot, legend, ncol = 3, rel_widths = c(0, 0.7, 0.3))
-pgrid      <- plot_grid(site_plot, bottom_row, labels = c("A", "B"),
-                        ncol = 1, label_size = 25, rel_heights = c(1, 1))
-plot_grid(pgrid, ncol = 2, rel_widths = c(1, 0))
-
-dev.copy2pdf(file = "outputs/NIS_site_substrate_combined.pdf", height = 8, width = 9)

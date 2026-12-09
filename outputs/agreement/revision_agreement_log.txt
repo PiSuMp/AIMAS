@@ -1,0 +1,207 @@
+NIS analysis — species retained ( 17 ):
+ [1] "Chromis_chromis"            "Diplodus_sargus"           
+ [3] "Diplodus_vulgaris"          "Epinephelus_costae"        
+ [5] "Epinephelus_marginatus"     "Oblada_melanura"           
+ [7] "Pagrus_pagrus"              "Sparisoma_cretense"        
+ [9] "Fistularia_commersonii"     "Parupeneus_forsskali"      
+[11] "Pempheris_rhomboidea"       "Pterois_miles"             
+[13] "Sargocentron_rubrum"        "Siganus_luridus"           
+[15] "Siganus_rivulatus"          "Stephanolepis_diaspros"    
+[17] "Torquigener_hypselogeneion"
+Of which NIS: Fistularia_commersonii, Parupeneus_forsskali, Pempheris_rhomboidea, Pterois_miles, Sargocentron_rubrum, Siganus_luridus, Siganus_rivulatus, Stephanolepis_diaspros, Torquigener_hypselogeneion 
+Of which native: Chromis_chromis, Diplodus_sargus, Diplodus_vulgaris, Epinephelus_costae, Epinephelus_marginatus, Oblada_melanura, Pagrus_pagrus, Sparisoma_cretense 
+
+Transects paired: 86 | with undefined % (0 fish of retained taxa): 1 
+AI detected no analysed fish -> AI NIS % set to 0 for: transect_20241105_AM2_GP2 
+
+Reproduction check vs manuscript: Pearson r = 0.491 (paper: 0.78)
+Published script used paired = FALSE; correct paired results below.
+
+=====================================================================
+  NIS percentage per transect   (difference = AI − Manual, unit: percentage points )
+=====================================================================
+                   [,1]
+n                86.000
+mean_diff        -7.543
+mean_lwr        -11.695
+mean_upr         -3.391
+boot_lwr        -11.698
+boot_upr         -3.745
+median_diff      -4.718
+mean_abs_diff    11.880
+LoA_lwr         -45.499
+LoA_lwr_lo      -52.690
+LoA_lwr_hi      -38.308
+LoA_upr          30.414
+LoA_upr_lo       23.222
+LoA_upr_hi       37.605
+prop_bias_slope   0.276
+prop_bias_p       0.031
+
+Lin's CCC: 0.445  [ 0.312 , 0.561 ]   precision (Pearson r) = 0.491   accuracy (C_b) = 0.907 
+ICC(A,1): 0.448  [ 0.248 , 0.608 ]
+Paired t-test p = 0.000513  | Wilcoxon signed-rank p = 4.34e-05  | Shapiro (diffs) p = 2.03e-11 
+
+Total individuals of retained taxa — Manual: NIS 5653 native 1629 | AI: NIS 3948 native 1588 
+Pooled NIS % — Manual: 77.6  AI: 71.3 
+Mean of per-transect NIS % — Manual: 79.8  AI: 72.3 
+
+── LMM: pct ~ Method * Site + (1 | Transect) ──
+Type III Analysis of Variance Table with Satterthwaite's method
+            Sum Sq Mean Sq NumDF DenDF F value   Pr(>F)   
+Method      2075.2 2075.21     1    75 11.2451 0.001254 **
+Site        5759.6  575.96    10    75  3.1210 0.002227 **
+Method:Site 2097.7  209.77    10    75  1.1367 0.347148   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Residual Shapiro-Wilk p = 2e-08  | random-effect Shapiro p = 0.417 
+null device 
+          1 
+
+── Sensitivity: binomial GLMM cbind(NIS, native) ~ Method + (1|Site) + (1|Transect) ──
+              Estimate Std. Error   z value     Pr(>|z|)
+(Intercept)  1.7020967 0.18556126  9.172694 4.613426e-20
+MethodAI    -0.3097752 0.04444876 -6.969265 3.186007e-12
+Odds ratio AI vs Manual: 0.734 
+
+Site-level mean paired difference (AI − Manual, pp):
+   Site  n  man   ai    diff    lwr    upr
+1   Bes  6 80.1 78.7  -1.388  -8.90  6.127
+2   Guv  6 79.8 72.6  -7.237 -16.11  1.634
+3   Hey 11 89.1 84.9  -4.205 -17.33  8.921
+4   Kam  8 53.5 53.9   0.379 -11.46 12.218
+5   Kan  6 81.7 82.6   0.882  -3.28  5.046
+6   Kov  6 81.2 73.6  -7.566 -14.99 -0.145
+7   Lim  9 78.3 67.4 -10.857 -38.08 16.369
+8   Nep 12 76.0 68.3  -7.671 -11.87 -3.475
+9   Oas  6 88.2 85.8  -2.376 -12.11  7.359
+10  Pin  8 90.4 65.9 -24.519 -53.80  4.763
+11  Uça  8 81.4 67.2 -14.179 -28.25 -0.103
+
+
+Shannon — species retained ( 17 ): Chromis chromis, Diplodus sargus, Diplodus vulgaris, Epinephelus costae, Epinephelus marginatus, Oblada melanura, Pagrus pagrus, Sparisoma cretense, Fistularia commersonii, Parupeneus forsskali, Pempheris rhomboidea, Pterois miles, Sargocentron rubrum, Siganus luridus, Siganus rivulatus, Stephanolepis diaspros, Torquigener hypselogeneion 
+NOTE: published H' is computed on presence/absence -> H' = ln(richness).
+Check: all(H' == log(S)) for manual: TRUE 
+
+=====================================================================
+  Shannon H' AS PUBLISHED (presence/absence, conf 0.58, n=86)   (difference = AI − Manual, unit: H' )
+=====================================================================
+                  [,1]
+n               86.000
+mean_diff        0.007
+mean_lwr        -0.067
+mean_upr         0.080
+boot_lwr        -0.069
+boot_upr         0.074
+median_diff      0.000
+mean_abs_diff    0.242
+LoA_lwr         -0.663
+LoA_lwr_lo      -0.790
+LoA_lwr_hi      -0.536
+LoA_upr          0.676
+LoA_upr_lo       0.549
+LoA_upr_hi       0.803
+prop_bias_slope  0.157
+prop_bias_p      0.074
+
+Lin's CCC: 0.719  [ 0.666 , 0.764 ]   precision (Pearson r) = 0.725   accuracy (C_b) = 0.991 
+ICC(A,1): 0.721  [ 0.602 , 0.809 ]
+Paired t-test p = 0.859  | Wilcoxon signed-rank p = 0.513  | Shapiro (diffs) p = 0.00111 
+
+Abundance Shannon — species available in NHeuristic file: 17 of 17 
+
+=====================================================================
+  Shannon H' ABUNDANCE-BASED (NHeuristic counts, night excluded)   (difference = AI − Manual, unit: H' )
+=====================================================================
+                  [,1]
+n               86.000
+mean_diff        0.114
+mean_lwr         0.052
+mean_upr         0.176
+boot_lwr         0.053
+boot_upr         0.173
+median_diff      0.115
+mean_abs_diff    0.231
+LoA_lwr         -0.453
+LoA_lwr_lo      -0.561
+LoA_lwr_hi      -0.346
+LoA_upr          0.681
+LoA_upr_lo       0.573
+LoA_upr_hi       0.788
+prop_bias_slope  0.202
+prop_bias_p      0.017
+
+Lin's CCC: 0.703  [ 0.648 , 0.75 ]   precision (Pearson r) = 0.744   accuracy (C_b) = 0.945 
+ICC(A,1): 0.705  [ 0.548 , 0.808 ]
+Paired t-test p = 0.000456  | Wilcoxon signed-rank p = 3.53e-05  | Shapiro (diffs) p = 0.00462 
+
+=====================================================================
+  Species richness per transect (conf 0.58, >1 frame)   (difference = AI − Manual, unit: species )
+=====================================================================
+                  [,1]
+n               86.000
+mean_diff        0.140
+mean_lwr        -0.236
+mean_upr         0.515
+boot_lwr        -0.221
+boot_upr         0.500
+median_diff      0.000
+mean_abs_diff    1.349
+LoA_lwr         -3.291
+LoA_lwr_lo      -3.940
+LoA_lwr_hi      -2.641
+LoA_upr          3.570
+LoA_upr_lo       2.920
+LoA_upr_hi       4.220
+prop_bias_slope  0.099
+prop_bias_p      0.281
+
+Lin's CCC: 0.697  [ 0.636 , 0.749 ]   precision (Pearson r) = 0.701   accuracy (C_b) = 0.995 
+ICC(A,1): 0.699  [ 0.573 , 0.793 ]
+Paired t-test p = 0.462  | Wilcoxon signed-rank p = 0.551  | Shapiro (diffs) p = 0.0242 
+
+
+FOO per species (%, n = 86 transects):
+                      species manual    ai signed   abs in_fig5
+                  Coris julis  62.79  1.16 -61.63 61.63   FALSE
+   Torquigener hypselogeneion  63.95 34.88 -29.07 29.07    TRUE
+                Caranx crysos   3.49 30.23  26.74 26.74   FALSE
+       Fistularia commersonii  26.74 52.33  25.58 25.58    TRUE
+           Epinephelus costae  36.05 61.63  25.58 25.58    TRUE
+               Scarus ghobban   3.49 22.09  18.60 18.60   FALSE
+       Stephanolepis diaspros   4.65 19.77  15.12 15.12    TRUE
+                Pterois miles  31.40 18.60 -12.79 12.79    TRUE
+            Siganus rivulatus  91.86 81.40 -10.47 10.47    TRUE
+              Serranus scriba  15.12  6.98  -8.14  8.14   FALSE
+                Pagrus pagrus   5.81 12.79   6.98  6.98    TRUE
+ Cheilodipterus novemstriatus  44.19 37.21  -6.98  6.98   FALSE
+           Sparisoma cretense  68.60 62.79  -5.81  5.81    TRUE
+              Chromis chromis  61.63 67.44   5.81  5.81    TRUE
+              Oblada melanura   1.16  6.98   5.81  5.81    TRUE
+              Siganus luridus  67.44 62.79  -4.65  4.65    TRUE
+            Diplodus vulgaris   8.14  3.49  -4.65  4.65    TRUE
+       Epinephelus marginatus  13.95 16.28   2.33  2.33    TRUE
+          Sargocentron rubrum   6.98  4.65  -2.33  2.33    TRUE
+              Thalassoma pavo  76.74 79.07   2.33  2.33   FALSE
+         Parupeneus forsskali  97.67 95.35  -2.33  2.33    TRUE
+              Diplodus sargus  46.51 45.35  -1.16  1.16    TRUE
+    Cryptocentrus steinhardti   2.33  2.33   0.00  0.00   FALSE
+         Pempheris rhomboidea   0.00  0.00   0.00  0.00    TRUE
+         Pteragogus trispilus  16.28 16.28   0.00  0.00   FALSE
+
+Species in Fig. 5 (n = 17 ): mean SIGNED diff = 0.8 pp; mean ABSOLUTE diff = 9.4 pp (paper: 8.4%)
+95% CI of mean signed diff: -6 7.7 pp
+Max absolute diff among Fig. 5 species: 29.1 pp ( Torquigener hypselogeneion )
+
+
+Presence/absence (conf 0.58, >1 frame), full grid of 86 transects:
+           group cells  TP  FP  TN  FN accuracy sensitivity specificity   TSS
+1 Native (8 spp)   688 162  76 404  46    0.823       0.779       0.842 0.621
+2    NIS (9 spp)   774 263  55 383  73    0.835       0.783       0.874 0.657
+3   All (17 spp)  1462 425 131 787 119    0.829       0.781       0.857 0.639
+  TSS_lwr TSS_upr kappa
+1   0.559   0.676 0.596
+2   0.604   0.708 0.661
+3   0.595   0.680 0.636
+
+Written: outputs/agreement 

@@ -1,0 +1,22 @@
+# R
+.RData
+.Rhistory
+.Rproj.user/
+
+# Python
+__pycache__/
+*.pyc
+
+# Dataset from Zenodo (download separately, see README)
+dataset/
+
+# Extracted prediction archives (the .zip files are tracked)
+data/predictions/RTDETRv4_L/
+data/predictions/YOLOv7_DeepFish_unfrozen/
+
+# Model weights (on Zenodo)
+*.pth
+*.pt
+
+# Intermediate counting tables (re-created by python/counting/01_counting.py)
+outputs/counting/bounding_boxes/

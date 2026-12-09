@@ -1,0 +1,6 @@
+NIS percentage per transect (17 study species; manual = transectData.xlsx; AI = NHeuristic counts)
+Transects: 86; manual count 0 analysed fish (undefined, dropped): 0; AI detected no analysed fish -> AI NIS % = 0: transect_20241105_AM2_GP2 (Pin GP2; manual 141/141 NIS)
+MAIN (all 86 transects, unweighted): Pearson r = 0.49 [0.31, 0.64], p = 1.6e-06
+  mean AI 72.3 %, manual 79.8 %; difference AI - manual = -7.5 pp [-11.7, -3.4], paired t = -3.61, p = 0.00051; Bland-Altman limits -45.5 to 30.4 pp
+SENSITIVITY (post hoc; transects with >= 5 manually counted individuals, n = 85; removed: transect_20241103_AM_GP5 (Lim GP5: manual 3/3 NIS, AI 0/1)): r = 0.59 [0.43, 0.71]
+TEST: binomial GLMM cbind(NIS, native) ~ Method + (1|Site) + (1|Transect): odds ratio AI vs manual 0.734 [0.672, 0.800], p = 3.2e-12

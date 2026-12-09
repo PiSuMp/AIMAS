@@ -1,0 +1,5 @@
+species 17 (study17); transects 85; dropped: transect_20241105_AM2_GP2
+stress 0.239
+PERMDISP F = 0.936, p = 0.329
+Mantel r = 0.618, p = 0.001
+PERMANOVA R2 = 0.025, F = 4.38, p = 0.004

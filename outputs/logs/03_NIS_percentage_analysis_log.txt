@@ -1,0 +1,173 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+
+Attaching package: 'lubridate'
+
+The following objects are masked from 'package:base':
+
+    date, intersect, setdiff, union
+
+
+Attaching package: 'e1071'
+
+The following object is masked from 'package:ggplot2':
+
+    element
+
+Welcome to emmeans.
+Caution: You lose important information if you filter this package's results.
+See '? untidy'
+Loading required package: Matrix
+
+Attaching package: 'Matrix'
+
+The following objects are masked from 'package:tidyr':
+
+    expand, pack, unpack
+
+
+Attaching package: 'lmerTest'
+
+The following object is masked from 'package:lme4':
+
+    lmer
+
+The following object is masked from 'package:stats':
+
+    step
+
+
+Attaching package: 'cowplot'
+
+The following object is masked from 'package:lubridate':
+
+    stamp
+
+Loading required package: lpSolve
+── Mean NIS percentage ──────────────────────────────────────────────────────
+AI:      72.3 %
+Manual:  79.8 %
+
+── Pearson correlation ──────────────────────────────────────────────────────
+
+	Pearson's product-moment correlation
+
+data:  correlation_wide$Manual and correlation_wide$AI
+t = 5.1619, df = 84, p-value = 1.612e-06
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.3112172 0.6364361
+sample estimates:
+      cor 
+0.4907339 
+
+
+── Paired t-test ────────────────────────────────────────────────────────────
+
+	Welch Two Sample t-test
+
+data:  correlation_wide$Manual and correlation_wide$AI
+t = 2.6037, df = 163.19, p-value = 0.01007
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+  1.822396 13.263063
+sample estimates:
+mean of x mean of y 
+ 79.82354  72.28081 
+
+
+── Wilcoxon signed-rank ─────────────────────────────────────────────────────
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  correlation_wide$Manual and correlation_wide$AI
+W = 4482.5, p-value = 0.01629
+alternative hypothesis: true location shift is not equal to 0
+
+
+── Intraclass Correlation Coefficient (ICC, two-way agreement) ──────────────
+ Single Score Intraclass Correlation
+
+   Model: twoway 
+   Type : agreement 
+
+   Subjects = 86 
+     Raters = 2 
+   ICC(A,1) = 0.448
+
+ F-Test, H0: r0 = 0 ; H1: r0 > 0 
+ F(85,57.9) = 2.85 , p = 2.11e-05 
+
+ 95%-Confidence Interval for ICC Population Values:
+  0.248 < ICC < 0.608
+
+── Bland-Altman: mean difference ────────────────────────────────────────────
+Mean bias (Manual − AI): 7.54 %
+pdf 
+  2 
+pdf 
+  2 
+pdf 
+  2 
+
+── Site-level paired t-test ─────────────────────────────────────────────────
+
+	Paired t-test
+
+data:  stats_site$Manual and stats_site$AI
+t = 3.612, df = 85, p-value = 0.0005132
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+  3.390763 11.694697
+sample estimates:
+mean difference 
+        7.54273 
+
+
+── Site-level Wilcoxon ──────────────────────────────────────────────────────
+
+	Wilcoxon signed rank test with continuity correction
+
+data:  stats_site$Manual and stats_site$AI
+V = 2644, p-value = 4.344e-05
+alternative hypothesis: true location shift is not equal to 0
+
+
+── LME model (random intercept per Site) ───────────────────────────────────
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: percentage ~ Method + (1 | Site)
+   Data: meta_combined %>% dplyr::select(Site, Method, percentage)
+
+REML criterion at convergence: 1475.4
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-4.2708 -0.5454  0.1154  0.6808  1.9393 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ Site     (Intercept)  64.56    8.035  
+ Residual             299.73   17.313  
+Number of obs: 172, groups:  Site, 11
+
+Fixed effects:
+             Estimate Std. Error      df t value Pr(>|t|)    
+(Intercept)    72.515      3.072  15.353  23.604 1.75e-13 ***
+MethodManual    7.543      2.640 160.309   2.857  0.00485 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Correlation of Fixed Effects:
+            (Intr)
+MethodManul -0.430
+There were 13 warnings (use warnings() to see them)
