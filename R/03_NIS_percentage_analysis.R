@@ -257,12 +257,10 @@ per_site <- meta_combined %>%
   summarise(mean_pct = mean(percentage, na.rm = TRUE),
             sd_pct   = sd(percentage,   na.rm = TRUE), .groups = "drop")
 
-# Fixed display order: reefs of interest first, then descending manual NIS
-FIXED_SITES   <- c("Pin", "Lim", "Nep")
-other_sites   <- per_site %>%
-  filter(Method == "Manual", !Site %in% FIXED_SITES) %>%
+# Display order: descending manual NIS                                          # revision (was: Pin, Lim, Nep first)
+site_order    <- per_site %>%
+  filter(Method == "Manual") %>%
   arrange(desc(mean_pct)) %>% pull(Site)
-site_order    <- c(FIXED_SITES, other_sites)
 
 per_site      <- per_site %>% mutate(Site = factor(Site, levels = site_order))
 

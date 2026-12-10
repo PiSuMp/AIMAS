@@ -1,7 +1,9 @@
-# 06_NMDS.R - Fig. 9: NMDS (Bray-Curtis) of AI vs manual assemblages, PERMDISP, Mantel.
+# 06_NMDS.R - Fig. 9: NMDS (Bray-Curtis) of AI vs manual assemblages, PERMDISP, PERMANOVA, Mantel.
+#   Follows the co-author's script (V. Raybaud, NMDS_AI_Manual_v2.R): raw abundances, Bray-Curtis, no transformation;
+#   PERMDISP on the spatial median with permutations restricted within transects (AI and manual counts of a transect are paired).
 #   Rscript R/06_NMDS.R data outputs/nmds study17     (run from the project root; the manuscript uses study17)
 #   then: python python/figures/fig9_nmds_plot.py outputs/nmds
-suppressPackageStartupMessages({ library(vegan); library(readxl); library(dplyr) })
+suppressPackageStartupMessages({ library(vegan); library(readxl); library(dplyr); library(permute) })
 a <- commandArgs(TRUE); DATA <- a[1]; OUT <- a[2]; SET <- if (length(a) > 2) a[3] else "common"
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE); set.seed(42)
 ai <- read.csv(file.path(DATA, "nheuristic_combined_all_classes.csv"))
@@ -22,15 +24,16 @@ keep <- rowSums(A) > 0 & rowSums(M) > 0                      # Bray-Curtis undef
 cat("species:", length(sp), "(", SET, ") | transects:", length(v), "| dropped (no fish in AI or manual):",
     paste(v[!keep], collapse = ", "), "\n")
 A <- A[keep, ]; M <- M[keep, ]
-X <- rbind(A, M); grp <- factor(rep(c("AI", "Manual"), each = nrow(A)))
-nm <- metaMDS(X, distance = "bray", k = 2, trymax = 200, autotransform = TRUE, trace = 0)
-d  <- vegdist(wisconsin(sqrt(X)), "bray")                      # same transformation metaMDS applied
-bd <- betadisper(if (isTRUE(nm$data == "wisconsin(sqrt(X))")) d else vegdist(X, "bray"), grp)
-pd <- permutest(bd, permutations = 999)
-mt <- mantel(vegdist(A, "bray"), vegdist(M, "bray"), permutations = 999)
-pm <- adonis2(X ~ grp, permutations = 999)
-cat("NMDS stress:", round(nm$stress, 3), "| data:", nm$data, "\n")
+X <- rbind(A, M); grp <- factor(rep(c("AI", "Manual"), each = nrow(A))); tr <- rep(rownames(A), 2)
+d  <- vegdist(X, "bray")                                         # raw abundances
+set.seed(42); nm <- metaMDS(d, k = 2, trymax = 200, autotransform = FALSE, trace = 0)
+bd <- betadisper(d, grp, type = "median")
+set.seed(42); pd <- permutest(bd, permutations = how(nperm = 999, blocks = tr))   # pairs stay together
+set.seed(42); mt <- mantel(vegdist(A, "bray"), vegdist(M, "bray"), permutations = 999)
+set.seed(42); pm <- adonis2(d ~ grp, permutations = how(nperm = 999, blocks = tr))
+cat("NMDS stress:", round(nm$stress, 3), "(raw abundances, Bray-Curtis)\n")
 cat("PERMDISP: F =", round(pd$tab$F[1], 3), ", p =", pd$tab$`Pr(>F)`[1], "\n")
+cat("Mean distance to median: AI =", round(mean(bd$distances[grp == "AI"]), 3), "| Manual =", round(mean(bd$distances[grp == "Manual"]), 3), "\n")
 cat("Mantel (Bray-Curtis AI vs manual): r =", round(mt$statistic, 3), ", p =", mt$signif, "\n")
 cat("PERMANOVA method: R2 =", round(pm$R2[1], 3), ", F =", round(pm$F[1], 2), ", p =", pm$`Pr(>F)`[1], "\n")
 sc <- data.frame(videoname = rownames(X), method = grp, scores(nm, display = "sites"))
